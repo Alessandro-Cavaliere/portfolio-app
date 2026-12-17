@@ -1,85 +1,64 @@
-@import "../../app.scss";
+@use "../../styles/mixins" as *;
 
-.team-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  width: 100%;
-  height: 100%;
-  justify-content: center;
-  overflow: hidden;
-  background: linear-gradient(rgb(47, 73, 90), rgb(9, 14, 17));
-  color: #ffffff;
-}
+.team {
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(255, 159, 28, 0.12), transparent 55%),
+    linear-gradient(180deg, #090e11, var(--bg-2) 60%, #0a1218);
 
-.team-h1 {
-  font-size: 80px;
-  z-index: 2;
-  margin-top: 80px;
-  margin-bottom: 20px;
-  @include mobile{
-    font-size: 30px;
-    width: 90%;
-  } 
-  @include minimobile{
-    font-size: 25px;
-    width: 90%;
+  &__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+
+    @include md {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
   }
-}
 
-.team-img {
-  width: 20%;
-  height: auto;
-  @include mobile{
-    display: none;
-  } 
-}
-
-.team-gif-container{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  flex-direction: row;
-  gap: 150px;
-  @include mobile{
-    gap: 20px;
-  } 
-}
-
-.team-gif {
-  width: 35%;
-  border-radius: 12px;
-  @include mobile{
-    width: 90%;
-  } 
-}
-
-.team-p {
-  width: 85%;
-  font-size: 1.2rem;
-  line-height: 1.5;
-  @include mobile{
-    font-size: 16px;
-    text-wrap: balance;
-  } 
-  @include minimobile{
-    font-size: 14px;
-    width: 90%;
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
   }
-}
 
-.team-button {
-  background-color: orange;
-  border: none;
-  border-radius: 10px;
-  font-size: large;
-  padding: 10px;
-  cursor: pointer;
-  margin-bottom: 40px;
-  @include mobile{
-    font-size: medium;
-  } 
+  &__p {
+    color: var(--muted);
+    max-width: 62ch;
+
+    strong {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+  }
+
+  &__media {
+    position: relative;
+    padding-top: 36px;
+  }
+
+  &__logo {
+    position: absolute;
+    top: 0;
+    right: -4px;
+    width: clamp(64px, 12vw, 110px);
+    z-index: 2;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__video {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 70px -25px rgba(0, 0, 0, 0.85), 0 0 0 6px rgba(255, 255, 255, 0.03);
+    background: #0c161d;
+  }
 }

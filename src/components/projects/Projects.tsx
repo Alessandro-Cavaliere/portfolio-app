@@ -1,14 +1,28 @@
 import { useRef } from "react";
-import "./projects.scss";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import Reveal from "../common/Reveal";
+import { ExternalIcon } from "../common/Icons";
 import zkpoex from "../../assets/projects/zkp.jpeg";
 import pentest from "../../assets/projects/pentest.png";
-import acmlogo from "../../assets/projects/acm.png"
+import acmlogo from "../../assets/projects/acm.png";
+import "./projects.scss";
+
+/*//////////////////////////////////////////////////////////////
+                         ITEM INTERFACE
+//////////////////////////////////////////////////////////////*/
+interface Item {
+  paper?: string;
+  link?: string;
+  id: number;
+  title: string;
+  img: string;
+  desc: string;
+}
 
 /*//////////////////////////////////////////////////////////////
                          PROJECT OBJECTS
 //////////////////////////////////////////////////////////////*/
-const items = [
+const items: Item[] = [
   {
     id: 1,
     title: "Zero-Knowledge of Exploit",
@@ -62,102 +76,89 @@ const items = [
 ];
 
 
-/*//////////////////////////////////////////////////////////////
-                         ITEM INTERFACE
-//////////////////////////////////////////////////////////////*/
-interface Item {
-  paper?: string;
-  link?: string;
-  id: number;
-  title: string;
-  img: string;
-  desc: string;
-}
 
 /**
- * Single component is used to render a single project
- * @param item - item object to render 
- * @returns JSX.Element of the Single component
+ * Single project card. On devices with a mouse it tilts in 3D following the pointer.
  */
-const Single = ({ item }: { item: Item }) => {
+const ProjectCard = ({ item, index }: { item: Item; index: number }) => {
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 200, damping: 20 });
+  const sry = useSpring(ry, { stiffness: 200, damping: 20 });
 
-  /*//////////////////////////////////////////////////////////////
-                         STATE DECLARATIONS
-  //////////////////////////////////////////////////////////////*/
-  const ref = useRef(null);
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    ry.set(px * 8);
+    rx.set(-py * 8);
+  };
+  const reset = () => {
+    rx.set(0);
+    ry.set(0);
+  };
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [-300, 300]);
-
-  /*//////////////////////////////////////////////////////////////
-                             RETURN
-  //////////////////////////////////////////////////////////////*/
-return (
-    <section>
-        <div className="container">
-            <div className="wrapper">
-                <div className="imageContainer" ref={ref}>
-                    <img src={item.img} alt=""/>
-                </div>
-                <motion.div className="textContainer" style={{ y }}>
-                    <h2>{item.title}</h2>
-                    <p>{item.desc}</p>
-                    <div className="divButtonsProject">
-                    {item.link && (
-                      <button className="buttonLink" onClick={() => window.open(item.link, "_blank")}>Open Project</button>
-                    )}
-                    {item.title == "Zero-Knowledge of Exploit" && (
-                      <>
-                        <button className="buttonLink" onClick={() => window.open(item.paper, "_blank")} style={window.innerWidth > 1024 ? { marginLeft: 20 } : {}}>Paper</button>
-                        <img 
-                          src={acmlogo} 
-                          alt="ACM SAC 2026"
-                          className="acm"
-                        />
-                      </>
-                    )}
-                  </div>
-                </motion.div>
-            </div>
+  return (
+    <Reveal className="proj__cell" delay={(index % 3) * 0.08}>
+      <motion.div
+        className="proj__card"
+        style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }}
+        onPointerMove={onMove}
+        onPointerLeave={reset}
+      >
+        <div className="proj__img">
+          <img src={item.img} alt="" loading="lazy" decoding="async" />
+          <span className="proj__num">{String(item.id).padStart(2, "0")}</span>
         </div>
-    </section>
-);
+        <div className="proj__body">
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+          <div className="proj__actions">
+            {item.link && (
+              <a className="btn btn--ghost" href={item.link} target="_blank" rel="noopener noreferrer">
+                Open Project <ExternalIcon />
+              </a>
+            )}
+            {item.paper && (
+              <>
+                <a className="btn btn--ghost btn--accent2" href={item.paper} target="_blank" rel="noopener noreferrer">
+                  Paper <ExternalIcon />
+                </a>
+                <img src={acmlogo} alt="ACM SAC 2026" className="proj__acm" loading="lazy" />
+              </>
+            )}
+          </div>
+        </div>
+      </motion.div>
+    </Reveal>
+  );
 };
 
 /**
- * Projects.tsx component -> renders the projects section of the application
- * @returns JSX.Element of the Projects component
+ * Projects.tsx -> responsive grid of featured works (1 / 2 / 3 columns).
  */
 const Projects = () => {
-  /*//////////////////////////////////////////////////////////////
-                         STATE DECLARATIONS
-  //////////////////////////////////////////////////////////////*/  
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 70%"] });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+  const glowY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["end end", "start start"],
-  });
-
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-  });
-  /*//////////////////////////////////////////////////////////////
-                             RETURN
-  //////////////////////////////////////////////////////////////*/
   return (
-    <div className="projects" ref={ref}>
-      <div className="progress">
-        <h1>Featured Works</h1>
-        <motion.div style={{ scaleX }} className="progressBar"></motion.div>
+    <div className="section proj" ref={ref}>
+      <motion.div className="proj__glow" style={{ y: glowY }} aria-hidden="true" />
+      <div className="section__inner">
+        <Reveal>
+          <p className="eyebrow">Selected work</p>
+          <h2 className="section-title">Featured Works</h2>
+          <motion.div className="proj__bar" style={{ scaleX }} />
+        </Reveal>
+        <div className="proj__grid">
+          {items.map((item, i) => (
+            <ProjectCard item={item} index={i} key={item.id} />
+          ))}
+        </div>
       </div>
-      {items.map((item) => (
-        <Single item={item} key={item.id} />
-      ))}
     </div>
   );
 };

@@ -1,0 +1,246 @@
+@use "../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + 24px) var(--gutter) 56px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg-2), #090e11 85%);
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.55;
+
+    &--1 {
+      width: min(60vw, 560px);
+      aspect-ratio: 1;
+      right: -10%;
+      top: 5%;
+      background: radial-gradient(circle, rgba(0, 118, 182, 0.9), transparent 70%);
+    }
+    &--2 {
+      width: min(45vw, 420px);
+      aspect-ratio: 1;
+      left: -8%;
+      bottom: 0;
+      background: radial-gradient(circle, rgba(255, 159, 28, 0.35), transparent 70%);
+    }
+  }
+
+  &__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%);
+  }
+
+  &__marquee {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4%;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  &__marquee-track {
+    display: inline-flex;
+    gap: 0.6em;
+    font-size: clamp(4rem, 18vw, 13rem);
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.035);
+    animation: marquee 40s linear infinite;
+    will-change: transform;
+  }
+
+  &__inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+
+    @include md {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(14px, 2.2vh, 24px);
+    text-align: left;
+    order: 2;
+
+    @include md {
+      order: 1;
+    }
+  }
+
+  &__name {
+    font-size: clamp(0.95rem, 0.8rem + 1vw, 1.5rem);
+    letter-spacing: clamp(0.18em, 0.6vw, 0.4em);
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-size: var(--fs-h1);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  &__amp {
+    color: var(--accent-2);
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+
+    .btn {
+      flex: 1 1 auto;
+    }
+
+    @include sm {
+      .btn {
+        flex: 0 0 auto;
+      }
+    }
+  }
+
+  &__scroll {
+    display: none;
+    margin-top: 12px;
+
+    @include md {
+      display: block;
+    }
+  }
+
+  &__photo {
+    position: relative;
+    justify-self: center;
+    width: min(78vw, 400px);
+    order: 1;
+
+    @include md {
+      order: 2;
+      width: min(100%, 480px);
+      justify-self: end;
+    }
+
+    picture,
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    img {
+      position: relative;
+      z-index: 1;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
+      // fade the cut-out photo smoothly into the page instead of a hard edge
+      mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+    }
+  }
+
+  &__tilt {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  // light sweep that follows the mouse, clipped to the silhouette of the photo
+  &__shine {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><ellipse cx='50' cy='40' rx='26' ry='34' fill='white'/><path d='M0 100 Q 4 70 28 62 L72 62 Q 96 70 100 100Z' fill='white'/></svg>");
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><ellipse cx='50' cy='40' rx='26' ry='34' fill='white'/><path d='M0 100 Q 4 70 28 62 L72 62 Q 96 70 100 100Z' fill='white'/></svg>");
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+  }
+
+  &__ring {
+    position: absolute;
+    inset: 6% 4% 2%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, rgba(42, 168, 255, 0.4), rgba(0, 118, 182, 0.08) 60%, transparent 72%);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(42, 168, 255, 0.45);
+      animation: spin 30s linear infinite;
+    }
+  }
+}
+
+.chip {
+  position: absolute;
+  z-index: 2;
+  padding: 7px 14px;
+  font-size: clamp(0.68rem, 0.6rem + 0.3vw, 0.82rem);
+  font-weight: 600;
+  border-radius: 999px;
+  white-space: nowrap;
+  @include glass;
+
+  &--a { top: 12%; left: -4%; }
+  &--b { top: 30%; right: -4%; }
+  &--c { bottom: 30%; left: -6%; }
+  &--d { bottom: 12%; right: -2%; }
+
+  @media (max-width: 420px) {
+    &--a { left: 0; }
+    &--b { right: 0; }
+    &--c { left: 0; }
+    &--d { right: 0; }
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,140 +1,68 @@
-import { useCallback, useRef } from "react";
-import "./parallax.scss";
+import { useCallback, useMemo, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Particles from "react-tsparticles";
 import { loadSlim } from "tsparticles-slim";
-import type { Container, Engine } from "tsparticles-engine";
+import type { Engine } from "tsparticles-engine";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+import "./parallax.scss";
+
+const TITLES: Record<string, { eyebrow: string; title: string }> = {
+  experiences: { eyebrow: "Career", title: "My Experiences" },
+  projects: { eyebrow: "Portfolio", title: "My Projects" },
+};
 
 /**
- * Parallax.tsx component -> renders the parallax effect on the screen
- * @param type - type of parallax effect
- * @returns JSX.Element of the Parallax component
+ * Parallax.tsx -> banner that opens a section: an interactive particle network
+ * with a title that drifts at a different speed than the background.
  */
-const Parallax = ({ type }: { type: string }) => {
-  /*//////////////////////////////////////////////////////////////
-                         STATE DECLARATIONS
-  //////////////////////////////////////////////////////////////*/
-  const ref = useRef(null);
+const Parallax = ({ type }: { type: "experiences" | "projects" }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const isDesktop = useMediaQuery("(min-width: 900px)");
+  const canHover = useMediaQuery("(hover: hover)");
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-
-  const yText = useTransform(scrollYProgress, [0, 1], ["0%", "500%"]);
-  const yBg = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const yText = useTransform(scrollYProgress, [0, 1], ["-30%", "30%"]);
+  const yBg = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
 
   const particlesInit = useCallback(async (engine: Engine) => {
-    console.log(engine);
-    // you can initiate the tsParticles instance (engine) here, adding custom shapes or presets
-    // this loads the tsparticles package bundle, it's the easiest method for getting everything ready
-    // starting from v2 you can add only the features you need reducing the bundle size
-    //await loadFull(engine);
     await loadSlim(engine);
   }, []);
 
-  const particlesLoaded = useCallback(
-    async (container: Container | undefined) => {
-      await console.log(container);
-    },
-    []
+  const options = useMemo(
+    () => ({
+      fullScreen: { enable: false },
+      background: { color: { value: "transparent" } },
+      fpsLimit: 60,
+      interactivity: {
+        events: { onHover: { enable: canHover, mode: "repulse" }, resize: true },
+        modes: { repulse: { distance: 160, duration: 0.4 } },
+      },
+      particles: {
+        color: { value: "#7cc4f0" },
+        links: { color: "#7cc4f0", distance: 140, enable: true, opacity: 0.35, width: 1 },
+        move: { enable: true, speed: 1.2, outModes: { default: "bounce" as const } },
+        number: { density: { enable: true, area: 900 }, value: isDesktop ? 55 : 24 },
+        opacity: { value: 0.5 },
+        shape: { type: "circle" },
+        size: { value: { min: 1, max: 3 } },
+      },
+      detectRetina: true,
+    }),
+    [canHover, isDesktop]
   );
 
-  /*//////////////////////////////////////////////////////////////
-                             RETURN
-  //////////////////////////////////////////////////////////////*/
-  return (
-    <div
-      className="parallax"
-      ref={ref}
-      style={{
-        background: "linear-gradient(180deg, rgb(47, 73, 90),rgb(9, 14, 17))"
-      }}
-    >
-      <motion.h1 style={{ y: yText }}>
-        {type === "experiences" ? "My Experiences" : "My Projects"}
-      </motion.h1>
-      <motion.div
-        className="particles"
-        style={{
-          y: yBg,
-        }}
-      >
-        <Particles
-          id={`tsparticles-${type}`}
-          init={particlesInit}
-          loaded={particlesLoaded}
-          options={{
-            background: {
-              color: {
-                value:
-                  "linear-gradient(180deg, rgb(9, 14, 17), rgb(47, 73, 90))",
-              },
-            },
-            container: {},
-            fpsLimit: 180,
-            interactivity: {
-              events: {
-                onHover: {
-                  enable: true,
-                  mode: "repulse",
-                },
-                resize: true,
-              },
-              modes: {
-                push: {
-                  quantity: 4,
-                },
-                repulse: {
-                  distance: 200,
-                  duration: 0.4,
-                },
-              },
-            },
-            particles: {
-              color: {
-                value: "#ffffff",
-              },
-              links: {
-                color: "#ffffff",
-                distance: 150,
-                enable: true,
-                opacity: 0.5,
-                width: 1,
-              },
-              move: {
-                direction: "none",
-                enable: true,
-                outModes: {
-                  default: "bounce",
-                },
-                random: false,
-                speed: 3,
-                straight: false,
-              },
-              number: {
-                density: {
-                  enable: true,
-                  area: 1000,
-                },
-                value: 60,
-              },
-              opacity: {
-                value: 0.5,
-              },
-              shape: {
-                type: "circle",
-              },
-              size: {
-                value: { min: 1, max: 3 },
-              },
-            },
-            detectRetina: true,
-          }}
-        />
-      </motion.div>
+  const t = TITLES[type];
 
-      <motion.div style={{ x: yBg }} className="stars"></motion.div>
+  return (
+    <div className="parallax" ref={ref}>
+      <motion.div className="parallax__bg" style={{ y: yBg }}>
+        <Particles id={`tsparticles-${type}`} init={particlesInit} options={options} />
+      </motion.div>
+      <motion.div className="parallax__title" style={{ y: yText, opacity }}>
+        <span className="eyebrow">{t.eyebrow}</span>
+        <h2 className="gradient-text">{t.title}</h2>
+      </motion.div>
     </div>
   );
 };

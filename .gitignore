@@ -36,3 +36,6 @@ package-lock.json
 *.sln
 *.sw?
 .env
+
+# IPFS publish artefacts
+portfolio-ipfs-*.zip

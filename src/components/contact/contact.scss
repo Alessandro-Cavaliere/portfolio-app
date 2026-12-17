@@ -1,156 +1,145 @@
-@import "../../app.scss";
+@use "../../styles/mixins" as *;
 
-.spinner {
-  width: 18px;
-  height: 18px;
-  border: 3px solid #fff;
-  border-top: 3px solid orange;
-  border-radius: 50%;
-  margin: auto;
-}
-
-.copyright {
-  text-align: center;
-  padding: 1rem 0;
-  font-size: 0.9rem; 
-  color: #555; 
-  flex-shrink: 0;
-  @include mobile {
-    font-size: 10px;
-  }
-}
-
-.contact2{
-  height: 100%;
-  max-width: 100%;   
-  display: flex;
-  flex-direction: column;
-}
 .contact {
-  margin: auto auto 0px auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80%;
-  height: 100%;
+  background:
+    radial-gradient(ellipse at 10% 90%, rgba(0, 118, 182, 0.22), transparent 55%),
+    linear-gradient(180deg, #0a1218, #06090c);
 
-  @include mobile {
-    width: 100%;
-    padding: 10px;
-    flex-direction: column;
+  &__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+
+    @include md {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
-  .textContainer {
+  &__info {
     display: flex;
     flex-direction: column;
-    gap: 40px;
-    width: 185%;
+    align-items: flex-start;
+    gap: 20px;
+  }
 
-    @include mobile {
-      gap: 20px;
-      text-align: center;
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+
+    li {
+      @include glass;
+      display: flex;
       align-items: center;
-      margin-top: 20px;
-    }
-    @include minimobile{
-      gap: 10px;
-      text-align: center;
-      align-items: center;
-      margin-top: 50px;
-      font-size: small;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      min-width: 0;
     }
 
-    h1 {
-      font-size: 100px;
-      line-height: 88px;
-
-      @include mobile {
-        font-size: 36px;
-        line-height: 50px;
-      }
+    h3 {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
+    a,
     span {
-      font-weight: 300;
+      overflow-wrap: anywhere;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: var(--accent);
     }
   }
 
-  .formContainer {
-    position: relative;
-    width: 100%;
-    
-    @include mobile {
-      padding: 50px 50px 0px 50px;
+  &__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(42, 168, 255, 0.12);
+    color: var(--accent);
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  &__form {
+    @include glass;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(18px, 3vw, 32px);
+    border-radius: var(--radius);
+
+    input,
+    textarea {
       width: 100%;
-    }
-    @include minimobile{
-      padding: 0px 10px 0px 10px;
-    }
+      padding: 14px 16px;
+      font-size: 1rem; // >=16px avoids iOS zoom on focus
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      resize: vertical;
+      transition: border-color 0.2s, box-shadow 0.2s;
 
-
-    .phoneSvg {
-      stroke: orange;
-      position: absolute;
-      margin: auto;
-      z-index: -1;
-      @include mobile {
-        top: 58%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+      &::placeholder {
+        color: var(--muted);
       }
-      @include minimobile{
 
-        top: 58%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+      &:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px rgba(42, 168, 255, 0.18);
       }
     }
 
-    .svg {
-      width:"650px";
-      height:"500px";
-      @include mobile {
-        width:"500px";
-        height:"350px";
-      }
-      @include minimobile{
-        width:"500px";
-        height:"350px";
+    .btn {
+      align-self: stretch;
+
+      @include sm {
+        align-self: flex-start;
+        min-width: 160px;
       }
     }
+  }
 
-    form {
-      display: flex;
-      flex-direction: column;
+  // honeypot: off-screen, not display:none (some bots skip display:none fields)
+  &__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
 
-      input,
-      textarea {
-        margin-top: 20px;
-        padding: 20px;
-        background-color: transparent;
-        border: 1px solid white;
-        color: white;
-        border-radius: 5px;
+  &__status {
+    min-height: 1.4em;
 
-        @include mobile {
-          padding: 10px;
-        }
-        @include minimobile{
-          line-height: 24px;
-        }
-      }
-
-      button {
-        margin-top: 20px;
-        padding: 20px;
-        border: none;
-        background-color: orange;
-        cursor: pointer;
-        font-weight: 500;
-        @include mobile {
-          padding: 10px;
-        }
-      }
+    .is-error {
+      color: #ff6b6b;
     }
+    .is-success {
+      color: #4ade80;
+    }
+  }
+
+  .spinner {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
   }
 }

@@ -1,0 +1,338 @@
+@use "../../styles/mixins" as *;
+
+.ipfs {
+  overflow: hidden;
+  background: linear-gradient(180deg, #0a1218, #07121b 50%, #0a1218);
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(0, 118, 182, 0.3), transparent 55%),
+      radial-gradient(ellipse at 90% 80%, rgba(255, 159, 28, 0.12), transparent 50%);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+    }
+  }
+
+  .section__inner {
+    position: relative;
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    max-width: 720px;
+  }
+
+  &__lead {
+    color: var(--muted);
+    max-width: 58ch;
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+  }
+
+  &__ens {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    border: 1px dashed rgba(42, 168, 255, 0.5);
+    color: #bfe3ff;
+    overflow-wrap: anywhere;
+  }
+
+  &__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    animation: pulse 2s infinite;
+  }
+
+  &__visual {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(20px, 3vw, 40px);
+    margin-top: clamp(36px, 7vh, 72px);
+    align-items: center;
+
+    @include lg {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+  }
+
+  &__net {
+    @include glass;
+    border-radius: var(--radius);
+    padding: 12px;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  &__chain {
+    min-width: 0;
+  }
+
+  &__features {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: clamp(28px, 5vh, 56px);
+
+    @include md {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.feature {
+  @include glass;
+  height: 100%;
+  padding: 22px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(42, 168, 255, 0.12);
+    color: var(--accent);
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+}
+
+/* ---------- network ---------- */
+.net {
+  width: 100%;
+  height: auto;
+
+  &__mesh {
+    stroke: rgba(255, 255, 255, 0.08);
+    stroke-width: 1;
+  }
+  &__spoke {
+    stroke: rgba(42, 168, 255, 0.28);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+  &__packet {
+    fill: var(--accent-2);
+    filter: drop-shadow(0 0 4px var(--accent-2));
+  }
+  &__peer {
+    fill: #0b1c28;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+  &__core {
+    fill: #0b2233;
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  &__ring {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+  &__label {
+    fill: #fff;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+  }
+}
+
+/* ---------- chain ---------- */
+.chain {
+  position: relative;
+
+  &__track {
+    display: flex;
+    align-items: stretch;
+    padding: 6px 4px 14px;
+    overflow: hidden;
+    // soft fade at both edges so blocks glide in and out
+    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    flex: none;
+  }
+
+  &__link {
+    position: relative;
+    width: clamp(18px, 3vw, 36px);
+    height: 2px;
+    background: rgba(42, 168, 255, 0.35);
+    overflow: hidden;
+
+    i {
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 40%;
+      height: 100%;
+      background: var(--accent-2);
+      animation: flow 1.6s linear infinite;
+    }
+  }
+
+  &__note {
+    margin-top: 8px;
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    opacity: 0.8;
+  }
+}
+
+.block {
+  @include glass;
+  width: clamp(150px, 38vw, 196px);
+  padding: 14px;
+  border-radius: 14px;
+  font-family: var(--mono);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.7rem;
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    color: #d7e8f5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &--pending {
+    border-style: dashed;
+    border-color: rgba(255, 159, 28, 0.5);
+    min-height: 118px;
+
+    .block__head {
+      color: var(--accent-2);
+    }
+  }
+
+  &__loader {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    padding-top: 14px;
+
+    i {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent-2);
+      opacity: 0.35;
+      animation: blink 1.2s infinite;
+
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+}
+
+.is-mining .block--pending {
+  box-shadow: 0 0 30px rgba(255, 159, 28, 0.35);
+}
+
+@keyframes flow {
+  to {
+    left: 100%;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 10px rgba(74, 222, 128, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}

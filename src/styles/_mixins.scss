@@ -1,0 +1,34 @@
+// Breakpoints (mobile-first: styles are written for small screens, mixins add more)
+$bp-sm: 600px;
+$bp-md: 900px;
+$bp-lg: 1200px;
+
+@mixin sm {
+  @media (min-width: $bp-sm) { @content; }
+}
+@mixin md {
+  @media (min-width: $bp-md) { @content; }
+}
+@mixin lg {
+  @media (min-width: $bp-lg) { @content; }
+}
+// Devices with a real mouse / hover support
+@mixin hover-device {
+  @media (hover: hover) and (pointer: fine) { @content; }
+}
+
+@mixin glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+@mixin gradient-text($from: var(--accent), $to: var(--accent-2)) {
+  background: linear-gradient(100deg, $from, $to);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}

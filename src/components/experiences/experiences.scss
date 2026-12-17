@@ -1,160 +1,262 @@
-@import "../../app.scss";
+@use "../../styles/mixins" as *;
 
-.carousel {
-  width: 100%;
-  border-radius: 20px;
-  cursor: pointer;
-  align-self: center;
-  @include mobile {
-    width: 95%;
-    margin-top: 5%;
+.xp {
+  background: linear-gradient(180deg, #090e11, var(--bg-2) 40%, #090e11);
+
+  &__wrap {
+    position: relative;
+    margin-top: clamp(32px, 6vh, 64px);
   }
-  @include minimobile{
-    width: 95%;
-    height: 95%;
-    margin-top: 5%;
-    margin-left: 2%;
+
+  &__spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 11px;
+    width: 2px;
+    background: var(--border);
+    border-radius: 2px;
+
+    @include md {
+      left: 50%;
+      margin-left: -1px;
+    }
+  }
+
+  &__spine-fill {
+    width: 100%;
+    height: 100%;
+    transform-origin: top;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 14px rgba(42, 168, 255, 0.7);
+  }
+
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(40px, 8vh, 96px);
+  }
+
+  &__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-left: 44px;
+
+    @include md {
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      padding-left: 0;
+      align-items: center;
+    }
+
+    &--flip {
+      @include md {
+        .xp__media {
+          order: 2;
+        }
+        .xp__card {
+          order: 1;
+        }
+      }
+    }
+  }
+
+  &__dot {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    transform: rotate(45deg) scale(0.8);
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 16px rgba(42, 168, 255, 0.7);
+
+    @include md {
+      top: 50%;
+      left: 50%;
+      margin: -12px 0 0 -12px;
+    }
+  }
+
+  &__media {
+    img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+    }
+  }
+
+  &__card {
+    @include glass;
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+
+    h3 {
+      font-size: var(--fs-h3);
+      line-height: 1.2;
+    }
+
+    p {
+      color: var(--muted);
+    }
+  }
+
+  &__tag {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    padding: 4px 12px;
+    border: 1px solid rgba(255, 159, 28, 0.4);
+    border-radius: 999px;
   }
 }
 
-.experiences {
+.carousel {
   position: relative;
 
-  .progress {
-    position: sticky;
-    top: 0;
-    left: 0;
-    padding-top: 50px;
-    text-align: center;
-    color: orange;
-    font-size: 36px;
-    z-index: -1;
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  }
 
-    @include mobile {
-      padding-top: calc(97vh - 100px);
-      font-size: 16px;
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(8, 14, 19, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .progressBar {
-      height: 10px;
-      background-color: white;
+    &:hover {
+      background: rgba(42, 168, 255, 0.5);
+    }
+    &:active {
+      transform: scale(0.92);
+    }
+    &--prev {
+      left: 10px;
+    }
+    &--next {
+      right: 10px;
     }
   }
-  .container {
-    display: flex;
+
+  &__count {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    background: rgba(8, 14, 19, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  // pulsing "tap" badge, removed after the first interaction
+  &__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 38px;
+    transform: translateX(-50%);
+    display: inline-flex;
     align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    background: rgba(8, 14, 19, 0.78);
+    border: 1px solid rgba(255, 159, 28, 0.6);
+    color: #fff;
+    animation: hint-bob 1.8s ease-in-out infinite;
+
+    i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 0 rgba(255, 159, 28, 0.7);
+      animation: hint-ping 1.8s infinite;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    display: flex;
     justify-content: center;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: 2;
+    gap: 8px;
 
-    .wrapper {
-      max-width: 1366px;
-      height: 100%;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 50px;
+    button {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid #fff;
+      background: rgba(0, 0, 0, 0.35);
+      cursor: pointer;
 
-      @include mobile {
-        flex-direction: column;
-      }
-
-      .imageContainer {
-        flex: 1;
-        height: 50%;
-
-        @include mobile {
-          width: 100%;
-          max-height: 300px;
-          object-fit: scale-down;
-        }
-
-        @include minimobile{
-            margin-bottom: -50px;
-        }
-
-        img {
-          width: 100%;
-          height: 100%;
-          border-radius: 20px;
-          
-          @include mobile {
-            width: 95%;
-            height: 75%;
-            margin-top: 10%;
-            margin-left: 2%;
-          }
-          @include minimobile{
-            width: 95%;
-            height: 75%;
-            margin-top: 5%;
-            margin-left: 2%;
-          }
-        }
-      }
-
-      .textContainer {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 30px;
-
-        @include mobile {
-          transform: none !important;
-          padding: 10px;
-          align-items: center;
-          text-align: center;
-        }
-        @include minimobile{
-            padding: 0px;
-          }
-
-        h2 {
-          font-size: 72px;
-          line-height: 1;
-          @include mobile {
-            font-size: 30px;
-            margin-top: -20px;
-          }
-          @include minimobile{
-            font-size: 22px;
-            margin-top: "-50px";
-          }
-        }
-
-        p {
-          color: gray;
-          font-size: 20px;
-          @include mobile {
-            font-size: 16px;
-            text-wrap: balance;
-            text-align: center;
-          }
-          @include minimobile{
-            font-size: 14px;
-            text-wrap: balance;
-            text-align: center;
-            width: 99%;
-          }
-        }
-
-        button {
-          background-color: orange;
-          border: none;
-          border-radius: 10px;
-          font-size: large;
-          padding: 10px;
-          width: 150px;
-          cursor: pointer;
-          @include minimobile{
-            font-size: small;
-            width: 100px;
-          }
-        }
+      &.is-active {
+        background: #fff;
       }
     }
+  }
+}
+
+@keyframes hint-bob {
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+@keyframes hint-ping {
+  70% {
+    box-shadow: 0 0 0 12px rgba(255, 159, 28, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 159, 28, 0);
   }
 }
