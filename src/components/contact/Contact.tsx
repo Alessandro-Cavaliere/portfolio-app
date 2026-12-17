@@ -25,6 +25,7 @@ const info = [
 const Contact = () => {
   const formRef = useRef<HTMLFormElement>(null);
   const [error, setError] = useState(false);
+  const [errorDetail, setErrorDetail] = useState("");
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -33,6 +34,7 @@ const Contact = () => {
   const sendEmail = (e: React.FormEvent) => {
     e.preventDefault();
     setError(false);
+    setErrorDetail("");
 
     // Anti-spam 1: honeypot. Real users never see/fill this field, bots usually do.
     // We pretend everything went fine so the bot does not adapt.
@@ -59,7 +61,11 @@ const Contact = () => {
           formRef.current?.reset();
           setTimeout(() => setSuccess(false), 4000);
         },
-        () => {
+        (err: { status?: number; text?: string }) => {
+          // Shown to the visitor and logged, so a problem on the EmailJS side
+          // (expired Gmail authorization, quota, blocked domain...) is easy to spot.
+          console.error("EmailJS error", err);
+          setErrorDetail(err?.status ? `${err.status}${err.text ? `: ${err.text}` : ""}` : "");
           setError(true);
           setLoading(false);
         }
@@ -141,7 +147,13 @@ const Contact = () => {
             </button>
 
             <div aria-live="polite" className="contact__status">
-              {error && <p className="is-error">Error! Please try again.</p>}
+              {error && (
+                <p className="is-error">
+                  Error! Please try again, or write me at{" "}
+                  <a href="mailto:alessandrocavaliere41@gmail.com">alessandrocavaliere41@gmail.com</a>.
+                  {errorDetail && <small> ({errorDetail})</small>}
+                </p>
+              )}
               {success && <p className="is-success">Success! Message sent.</p>}
             </div>
           </form>

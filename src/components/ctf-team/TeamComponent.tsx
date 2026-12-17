@@ -23,7 +23,7 @@ const TeamComponent = () => {
             it’s cryptography, reverse engineering, web exploitation, or any other domain, we are committed to
             continuous growth and excellence.
           </p>
-          <a className="btn btn--primary" href="https://bytethecookies.github.io/" target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--primary" href="https://bytethecookies.org/" target="_blank" rel="noopener noreferrer">
             View ByteTheCookies Website <ExternalIcon />
           </a>
         </Reveal>

@@ -68,8 +68,8 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
           </>
         ) : (
           <>
-            Loading the portfolio of <b>Alessandro Cavaliere</b>: blockchain, threat intelligence and a pinch of
-            CTF.
+            My portfolio is also hosted on <b>IPFS</b> and <b>ESN</b>, embracing decentralized hosting for a modern
+            web experience!
           </>
         )}
       </motion.p>
